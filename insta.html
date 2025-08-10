@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Clone</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-size: 14px;
+            color: white;
+            font-family: 'Segoe UI', 'Roboto', Arial, sans-serif, colour white;
+            color: white;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f58529 0%, #dd2a7b 50%, #8134af 100%);
+        }
+
+        .navbar {
+            padding: 12px 20px;
+            background: #1c0303;
+            border-bottom: 1px solid #afa6a6;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            .nav-right {
+                display: flex;
+                gap: 20px;
+                align-items: center;
+            }
+
+            .nav-icon {
+                font-size: 1.5rem;
+                cursor: pointer;
+                color: #fff;
+            }
+        }
+
+        .navbar h1 {
+            font-family: 'Billabong', cursive;
+            font-size: 4.1rem;
+            color: #1a0c0c;
+            letter-spacing: 2px;
+        }
+
+        .container {
+            max-width: 470px;
+            margin: 90px auto 40px auto;
+            padding: 0 16px;
+        }
+
+        .post {
+            border: 1px solid #102d90;
+            margin-bottom: 24px;
+            background: #090606;
+            border-radius: 6px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+        }
+
+        .post-header {
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+        }
+
+        .profile-pic {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 12px;
+            border: 2px solid #c13584;
+        }
+
+        .post-header span {
+            font-weight: 600;
+            color: #262626;
+            font-size: 1rem;
+        }
+
+        .post-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            background: #220505;
+        }
+
+        .post-actions {
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+        }
+
+        .like-button, .comment-button {
+            border: none;
+            background: none;
+            font-size: 1.7rem;
+            cursor: pointer;
+            margin-right: 12px;
+            color: #262626;
+            transition: color 0.2s;
+        }
+
+        .like-button:hover {
+            color: #ed4956;
+        }
+
+        .comment-button:hover {
+            color: #0095f6;
+        }
+
+        .post-description {
+            padding: 0 16px 12px 16px;
+            font-size: 1rem;
+            color: #262626;
+        }
+
+        .post-description strong {
+            font-weight: 600;
+            margin-right: 6px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                max-width: 100%;
+                margin: 70px 0 0 0;
+                padding: 0;
+            }
+            .post-image {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Front Page Start -->
+    <div id="frontPage" style="position:fixed; top:0; left:0; right:0; bottom:0; background:linear-gradient(135deg, #f58529 0%, #dd2a7b 50%, #8134af 100%); z-index:9999; display:flex; flex-direction:column; justify-content:center; align-items:center;">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram Logo" style="width:120px; height:120px; margin-bottom:24px;">
+        <h1 style="font-family:'Billabong',cursive; font-size:4rem; color:#fff; letter-spacing:2px; margin-bottom:16px;">Instagram</h1>
+        <button onclick="openMainPage()" style="padding:12px 32px; font-size:1.2rem; background:#fff; color:#dd2a7b; border:none; border-radius:8px; cursor:pointer; font-weight:bold;">Open</button>
+    </div>
+    <script>
+        function openMainPage() {
+            document.getElementById('frontPage').style.display = 'none';
+        }
+    </script>
+    <!-- Front Page End -->
+    
+
+    <!-- Story Bar Start -->
+    <div class="story-bar" style="display:flex; align-items:center; overflow-x:auto; padding:16px 0 8px 0; background:#230f0f; border-bottom:1px solid #000; margin-top:56px;">
+        <div style="display:flex; gap:16px; padding-left:16px;">
+            <div style="display:flex; flex-direction:column; align-items:center;" onclick="showStoryContent(this)">
+                <div style="width:60px; height:60px; border-radius:50%; border:2px solid #c13584; padding:2px; background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af);">
+                    <img src="https://randomuser.me/api/portraits/men/1.jpg" alt="story" style="width:100%; height:100%; border-radius:50%; border:2px solid #fff;">
+                </div>
+                <span style="font-size:0.85rem; color:#f5e9e9; margin-top:4px;">Your Story</span>
+            </div>
+            <div style="display:flex; flex-direction:column; align-items:center;">
+                <div style="width:60px; height:60px; border-radius:50%; border:2px solid #c13584; padding:2px; background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af);">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="story" style="width:100%; height:100%; border-radius:50%; border:2px solid #fff;">
+                </div>
+                <span style="font-size:0.85rem; color:#e8d9d9; margin-top:4px;">emma_watson</span>
+            </div>
+            <div style="display:flex; flex-direction:column; align-items:center;">
+                <div style="width:60px; height:60px; border-radius:50%; border:2px solid #c13584; padding:2px; background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af);">
+                    <img src="https://randomuser.me/api/portraits/men/65.jpg" alt="story" style="width:100%; height:100%; border-radius:50%; border:2px solid #d6c6c6;">
+                </div>
+                <span style="font-size:0.85rem; color:white; margin-top:4px;">mike_ross</span>
+            </div>
+            <div style="display:flex; flex-direction:column; align-items:center;">
+                <div style="width:60px; height:60px; border-radius:50%; border:2px solid #c13584; padding:2px; background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af);">
+                    <img src="https://img1.hscicdn.com/image/upload/f_auto,t_ds_w_1200,q_50/lsci/db/PICTURES/CMS/396300/396336.jpg" alt="story" style="width:100%; height:100%; border-radius:50%; border:2px solid #fff;">
+                </div>
+                <span style="font-size:0.85rem; color:white; margin-top:4px;">john_doe</span>
+            </div>
+            <div style="display:flex; flex-direction:column; align-items:center;">
+                <div style="width:60px; height:60px; border-radius:50%; border:2px solid #c13584; padding:2px; background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af);">
+                    <img src="https://randomuser.me/api/portraits/men/22.jpg" alt="story" style="width:100%; height:100%; border-radius:50%; border:2px solid #fff;">
+                </div>
+                <span style="font-size:0.85rem; color:white; margin-top:4px;">alex_smith</span>
+            </div>
+            <div style="display:flex; flex-direction:column; align-items:center;">
+                <div style="width:60px; height:60px; border-radius:50%; border:2px solid #c13584; padding:2px; background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af);">
+                    <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="story" style="width:100%; height:100%; border-radius:50%; border:2px solid #fff;">
+                </div>
+                <span style="font-size:0.85rem; color:white; margin-top:4px;">sophia_lee</span>
+            </div>
+            <!-- Add more stories as needed --></div>
+
+
+        </div>
+    </div>
+    <div id="storyViewer" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.95); z-index: 1000;"></div>
+    <!-- Story Bar End -->
+
+    
+
+        <div class="post">
+            <div class="post-header">
+            <img src="https://img1.hscicdn.com/image/upload/f_auto,t_ds_w_1200,q_50/lsci/db/PICTURES/CMS/396300/396336.jpg" class="profile-pic" alt="Profile">
+            <span>john_doe</span>
+            </div>
+            <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" class="post-image" alt="Post">
+            <div class="post-actions">
+            <button class="like-button">❤️</button>
+            <button class="comment-button">💬</button>
+            <button class="share-button">🔗</button>
+            </div>
+            <div class="post-description">
+            <strong>john_doe</strong><span style="color: #d8d9e4;"> Enjoying the beautiful sunset!
+            </div>
+        </div>
+
+        <div class="post">
+            <div class="post-header">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg" class="profile-pic" alt="Profile">
+            <span>emma_watson</span>
+            </div>
+            <img src="https://img1.hscicdn.com/image/upload/f_auto,t_ds_w_1200,q_50/lsci/db/PICTURES/CMS/401600/401666.jpg" class="post-image" alt="Post">
+            <div class="post-actions">
+            <button class="like-button">❤️</button>
+            <button class="comment-button">💬</button>
+            <button class="share-button">🔗</button>
+            </div>
+            <div class="post-description">
+            <strong style="color: #FFFFFF;">emma_watson</strong> <span style="color: #FFFFFF;">Hiking adventures in the mountains,</span>
+            </div>
+        </div>
+
+        <div class="post">
+            <div class="post-header">
+            <img src="https://randomuser.me/api/portraits/men/65.jpg" class="profile-pic" alt="Profile">
+            <span>mike_ross</span>
+            </div>
+            <img src="https://img1.hscicdn.com/image/upload/f_auto,t_ds_wide_w_960,q_50/lsci/db/PICTURES/CMS/401700/401714.6.jpg" class="post-image" alt="Post">
+            <div class="post-actions">
+            <button class="like-button">❤️</button>
+            <button class="comment-button">💬</button>
+            <button class="share-button">🔗</button>
+            </div>
+            <div class="post-description">
+            <strong>mike_ross</strong> <span style="color: #FFFFFF;">Royal Challengers Bangaluru 🏆 #RCB #PlayBold #EeSalaCupNamde #RoyalChallengers #IPL2025
+            </div>
+
+            <div style="position: fixed; bottom: 0; left: 0; right: 0; background: #1c0303; padding: 10px; display: flex; justify-content: space-around; align-items: center; border-top: 1px solid #333;">
+                <button style="background: none; border: none; cursor: pointer;">
+                    <i style="font-size: 24px; color: white;">🏠</i>
+                </button>
+                <button style="background: none; border: none; cursor: pointer;">
+                    <i style="font-size: 24px; color: white;">🔍</i>
+                </button>
+                <button style="background: none; border: none; cursor: pointer;" onclick="showUploadModal()">
+                    <i style="font-size: 24px; color: white;">➕</i>
+                </button>
+
+                <div id="uploadModal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.9); z-index: 1000;">
+                    <div style="background: #262626; max-width: 500px; margin: 50px auto; padding: 20px; border-radius: 10px;">
+                        <h3 style="text-align: center; margin-bottom: 20px;">Create New Post</h3>
+                        <video id="camera" style="width: 100%; display: none;"></video>
+                        <img id="preview" style="width: 100%; display: none;">
+                        <textarea placeholder="Write a caption..." style="width: 100%; background: #363636; border: none; color: white; padding: 10px; margin: 10px 0; border-radius: 5px;"></textarea>
+                        <div style="display: flex; gap: 10px; justify-content: center;">
+                            <button onclick="startCamera()" style="padding: 8px 16px; background: #0095f6; border: none; border-radius: 4px; cursor: pointer;">Camera</button>
+                            <button onclick="capturePhoto()" style="padding: 8px 16px; background: #0095f6; border: none; border-radius: 4px; cursor: pointer;">Capture</button>
+                            <button onclick="uploadPhoto()" style="padding: 8px 16px; background: #0095f6; border: none; border-radius: 4px; cursor: pointer;">Upload</button>
+                            <button onclick="hideUploadModal()" style="padding: 8px 16px; background: #363636; border: none; border-radius: 4px; cursor: pointer;">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+
+                <script>
+                let stream;
+                function showUploadModal() {
+                    document.getElementById('uploadModal').style.display = 'block';
+                }
+
+                function hideUploadModal() {
+                    document.getElementById('uploadModal').style.display = 'none';
+                    if (stream) {
+                        stream.getTracks().forEach(track => track.stop());
+                    }
+                    document.getElementById('camera').style.display = 'none';
+                    document.getElementById('preview').style.display = 'none';
+                }
+
+                async function startCamera() {
+                    try {
+                        stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                        const video = document.getElementById('camera');
+                        video.srcObject = stream;
+                        video.style.display = 'block';
+                        video.play();
+                    } catch (err) {
+                        console.error('Error accessing camera:', err);
+                        alert('Could not access camera');
+                    }
+                }
+
+                function capturePhoto() {
+                    const video = document.getElementById('camera');
+                    const preview = document.getElementById('preview');
+                    const canvas = document.createElement('canvas');
+                    canvas.width = video.videoWidth;
+                    canvas.height = video.videoHeight;
+                    canvas.getContext('2d').drawImage(video, 0, 0);
+                    preview.src = canvas.toDataURL('image/png');
+                    preview.style.display = 'block';
+                    video.style.display = 'none';
+                    if (stream) {
+                        stream.getTracks().forEach(track => track.stop());
+                    }
+                }
+
+                function uploadPhoto() {
+                    // Here you would typically send the image and caption to your server
+                    alert('Photo uploaded successfully!');
+                    hideUploadModal();
+                    // Create a new post element
+                    const container = document.querySelector('.container');
+                    const newPost = document.createElement('div');
+                    newPost.className = 'post';
+                    newPost.innerHTML = `
+                        <div class="post-header">
+                            <img src="https://randomuser.me/api/portraits/men/1.jpg" class="profile-pic" alt="Profile">
+                            <span>Your Username</span>
+                        </div>
+                        <img src="${document.getElementById('preview').src}" class="post-image" alt="Post">
+                        <div class="post-actions">
+                            <button class="like-button">❤️</button>
+                            <button class="comment-button">💬</button>
+                            <button class="share-button">🔗</button>
+                        </div>
+                        <div class="post-description">
+                            <strong>Your Username</strong>
+                            <span style="color: #d8d9e4;">${document.querySelector('textarea').value}</span>
+                        </div>
+                    `;
+
+                    // Insert the new post at the beginning of the container
+                    container.insertBefore(newPost, container.firstChild);
+                }
+                </script>
+                    </button>
+                    <button style="background: none; border: none; cursor: pointer;" onclick="showReels()">
+                        <i style="font-size: 24px; color: white;">📱</i>
+                    </button>
+                    <div id="reelsPage" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: #000; z-index: 100;">
+                        <button onclick="hideReels()" style="position: absolute; top: 20px; right: 20px; background: none; border: none; color: white; font-size: 24px;">✖️</button>
+                        <iframe src="https://www.instagram.com/explore/" style="width: 100%; height: 100%; border: none;"></iframe>
+                    </div>
+                    <script>
+                    function showReels() {
+                        document.getElementById('reelsPage').style.display = 'block';
+                    }
+                    function hideReels() {
+                        document.getElementById('reelsPage').style.display = 'none';
+                    }
+                    </script>
+                </button>
+               
+
+               
+                <!-- Profile Button -->
+                <button style="background: none; border: none; cursor: pointer;" onclick="showProfile()">
+                    <i style="font-size: 24px; color: white;">👤</i>
+                </button>
+
+                <!-- Random Posts Modal -->
+                <div id="postModal" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.97); z-index:2000; justify-content:center; align-items:center;"></div>
+
+                <div id="profilePage" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: #000; z-index: 100; padding: 20px;">
+                    <div style="text-align: center;">
+                        <img src="https://randomuser.me/api/portraits/men/1.jpg" style="width: 150px; height: 150px; border-radius: 50%; margin: 20px;">
+                        <h2 style="color: white;">Shivakumar S N</h2>
+                        <div style="display: flex; justify-content: center; gap: 20px; margin: 20px;">
+                            <div>
+                                <div style="font-weight: bold;">10</div>
+                                <div>Following</div>
+                            </div>
+                            <div>
+                                <div style="font-weight: bold;">100M</div>
+                                <div>Followers</div>
+                            </div>
+                        </div>
+                        <div id="randomPosts" style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-bottom: 20px;">
+                            <div class="post" style="width: 180px; cursor: pointer;" onclick="showPostModal('https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=600&q=80','A day at the beach!','https://randomuser.me/api/portraits/women/68.jpg','sophia_lee')">
+                                <img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=600&q=80" class="post-image" style="height: 120px;" alt="Post">
+                                <div class="post-actions" style="justify-content: center;">
+                                    <span>❤️</span>
+                                    <span>💬</span>
+                                    <span>🔗</span>
+                                </div>
+                                <div class="post-description" style="font-size: 0.9rem; color: #d8d9e4; text-align: center;">
+                                    <strong>sophia_lee</strong> A day at the beach!
+                                </div>
+                            </div>
+                            <div class="post" style="width: 180px; cursor: pointer;" onclick="showPostModal('https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=600&q=80','Coffee vibes ☕','https://randomuser.me/api/portraits/men/22.jpg','alex_smith')">
+                                <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=600&q=80" class="post-image" style="height: 120px;" alt="Post">
+                                <div class="post-actions" style="justify-content: center;">
+                                    <span>❤️</span>
+                                    <span>💬</span>
+                                    <span>🔗</span>
+                                </div>
+                                <div class="post-description" style="font-size: 0.9rem; color: #d8d9e4; text-align: center;">
+                                    <strong>alex_smith</strong> Coffee vibes ☕
+                                </div>
+                            </div>
+                            <div class="post" style="width: 180px; cursor: pointer;" onclick="showPostModal('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=600&q=80','City lights at night','https://randomuser.me/api/portraits/men/65.jpg','mike_ross')">
+                                <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=600&q=80" class="post-image" style="height: 120px;" alt="Post">
+                                <div class="post-actions" style="justify-content: center;">
+                                    <span>❤️</span>
+                                    <span>💬</span>
+                                    <span>🔗</span>
+                                </div>
+                                <div class="post-description" style="font-size: 0.9rem; color: #d8d9e4; text-align: center;">
+                                    <strong>mike_ross</strong> City lights at night
+                                </div>
+                            </div>
+                            <div class="post" style="width: 180px; cursor: pointer;" onclick="showPostModal('https://images.unsplash.com/photo-1465101178521-c1a4c8a0a8b7?auto=format&fit=crop&w=600&q=80','Nature walk 🌲','https://randomuser.me/api/portraits/women/44.jpg','emma_watson')">
+                                <img src="https://images.unsplash.com/photo-1465101178521-c1a4c8a0a8b7?auto=format&fit=crop&w=600&q=80" class="post-image" style="height: 120px;" alt="Post">
+                                <div class="post-actions" style="justify-content: center;">
+                                    <span>❤️</span>
+                                    <span>💬</span>
+                                    <span>🔗</span>
+                                </div>
+                                <div class="post-description" style="font-size: 0.9rem; color: #d8d9e4; text-align: center;">
+                                    <strong>emma_watson</strong> Nature walk 🌲
+                                </div>
+                            </div>
+                        </div>
+                        <script>
+                        function showPostModal(imgUrl, caption, profilePic, username) {
+                            const modal = document.getElementById('postModal');
+                            modal.innerHTML = `
+                                <div style="background:#181818; border-radius:10px; max-width:400px; margin:auto; padding:20px; position:relative;">
+                                    <button onclick="hidePostModal()" style="position:absolute; top:10px; right:10px; background:none; border:none; color:white; font-size:24px;">✖️</button>
+                                    <div style="display:flex; align-items:center; margin-bottom:12px;">
+                                        <img src="${profilePic}" style="width:40px; height:40px; border-radius:50%; margin-right:10px;">
+                                        <span style="font-weight:600; color:#fff;">${username}</span>
+                                    </div>
+                                    <img src="${imgUrl}" style="width:100%; border-radius:8px; margin-bottom:12px;">
+                                    <div style="display:flex; gap:20px; margin-bottom:10px;">
+                                        <button style="background:none; border:none; font-size:1.7rem; color:#ed4956; cursor:pointer;">❤️</button>
+                                        <button style="background:none; border:none; font-size:1.7rem; color:#0095f6; cursor:pointer;">💬</button>
+                                        <button style="background:none; border:none; font-size:1.7rem; color:#fff; cursor:pointer;">🔗</button>
+                                    </div>
+                                    <div style="color:#d8d9e4; font-size:1rem;">
+                                        <strong>${username}</strong> ${caption}
+                                    </div>
+                                </div>
+                            ;
+                            modal.style.display = 'flex';
+                        }
+                        function hidePostModal() {
+                            document.getElementById('postModal').style.display = 'none';
+                        }
+                        </script>
+                        <button onclick="hideProfile()" style="background: #333; border: none; padding: 10px; border-radius: 5px; color: white;">Close</button>
+                    </div>
+                </div>
+
+                <script>
+                    function showProfile() {
+                        document.getElementById('profilePage').style.display = 'block';
+                    }
+                    function hideProfile() {
+                        document.getElementById('profilePage').style.display = 'none';
+                    }
+                </script></div>
+            </div>
+            
+            
+        </div></div>
+    </div>
+</body>
+</html>
